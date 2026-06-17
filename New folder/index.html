@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indrajit Banerjee — UX/UI Designer</title>
+    <!-- Custom Dynamic Cursor Elements -->
+<div class="custom-cursor-dot"></div>
+
+<div class="custom-cursor-outline"></div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=manrope:wght@300;400;500;600;700;800;900&family=Caveat:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    dark: '#050505',
+                    surface: '#0a0a0a',
+                    card: '#111111',
+                    'text-primary': '#ffffff',
+                    'text-secondary': '#888888',
+                    'text-muted': '#555555',
+                    accent: '#e0e0e0',
+                },
+                fontFamily: {
+                    sans: ['manrope', 'sans-serif'],
+                }
+            }
+        }
+    };
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray(".timeline-row").forEach((row) => {
+        gsap.from(row, {
+            opacity: 0,
+            y: 80,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: row,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    });
+</script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.utils.toArray(".timeline-row").forEach((row)=>{
+
+    gsap.from(row,{
+        opacity:0,
+        y:80,
+        duration:1,
+        ease:"power3.out",
+
+        scrollTrigger:{
+            trigger:row,
+            start:"top 85%"
+        }
+    });
+
+});gsap.utils.toArray(".timeline-row").forEach((row)=>{
+
+    const line = row.querySelector(".timeline-line");
+
+    gsap.fromTo(line,
+        {
+            scaleY:0
+        },
+        {
+            scaleY:1,
+            ease:"none",
+            scrollTrigger:{
+                trigger:row,
+                start:"top 80%",
+                end:"bottom center",
+                scrub:true
+            }
+        }
+    );
+
+});
+</script>
+    </script>
+    
+
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --muted: rgba(255,255,255,0.45);
+            --card-border: rgba(255,255,255,0.10);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* SPOTLIGHT */
+        .spotlight {
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+            position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0; transition: opacity 0.3s;
+        }
+        body:hover .spotlight { opacity: 1; }
+
+       .item::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:180px;
+    height:70px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(
+        circle,
+        rgba(255,255,255,.12) 0%,
+        rgba(255,255,255,.06) 40%,
+        transparent 75%
+    );
+    opacity:0;
+    filter:blur(30px);
+    transition:.45s ease;
+    pointer-events:none;
+}
+
+.item:hover::before{
+    opacity:1;
+}
+
+        /* NAV */
+        .nav-pill { background: rgba(20,20,20,0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
+        .nav-link { position: relative; transition: color 0.3s; }
+
+        /* ANIMATIONS */
+        .hover-card { transition: all 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .hover-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .img-zoom { overflow: hidden; }
+        .img-zoom img { transition: transform 0.7s cubic-bezier(0.23,1,0.32,1); }
+        .img-zoom:hover img { transform: scale(1.05); }
+        .magnetic-btn { transition: transform 0.3s cubic-bezier(0.23,1,0.32,1); }
+        .reveal-text { clip-path: polygon(0 0,100% 0,100% 100%,0% 100%); }
+        .reveal-text span { display: inline-block; transform: translateY(100%); opacity: 0; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1), opacity 0.8s; }
+        .reveal-text.active span { transform: translateY(0); opacity: 1; }
+        .reveal-item { transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+
+        /* MARQUEE */
+        .marquee-track { display: flex; animation: marquee 30s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* PARTICLES */
+        .particle { position: absolute; width: 2px; height: 2px; background: rgba(255,255,255,0.3); border-radius: 50%; pointer-events: none; animation: float 20s infinite ease-in-out; }
+        @keyframes float { 0%,100% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) translateX(50px); opacity: 0; } }
+
+        /* ACCORDION */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.23,1,0.32,1), opacity 0.3s; opacity: 0; }
+        .accordion-item.active .accordion-content { opacity: 1; }
+        .accordion-icon { transition: transform 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+
+        /* PAGE WRAPPER */
+        .page-wrapper { opacity: 0; transform: scale(0.98); transition: opacity 1s ease, transform 1s cubic-bezier(0.16,1,0.3,1); }
+        .page-wrapper.loaded { opacity: 1; transform: scale(1); }
+        /* ===== Services Marquee ===== */
+
+.services-section{
+    width:100%;
+    max-width:1400px;
+    margin:80px auto;
+    overflow:hidden;
+}
+
+.services-title{
+    text-align:center;
+    font-size:42px;
+    font-weight:500;
+    margin-bottom:40px;
+    color:#f3f3f3;
+}
+
+.marquee{
+    position:relative;
+    overflow:hidden;
+    border-top:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    padding:18px 0;
+}
+
+.track{
+    display:flex;
+    width:max-content;
+    gap:18px;
+    animation:scroll 25s linear infinite;
+}
+
+.marquee:hover .track{
+    animation-play-state:paused;
+}
+
+.item{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 24px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.02);
+    color:#e8e8e8;
+    font-size:18px;
+    white-space:nowrap;
+    transition:.35s ease;
+    cursor:pointer;
+}
+
+.item i{
+    font-size:22px;
+    opacity:.9;
+}
+
+.item::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:180px;
+    height:70px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(
+        circle,
+        rgba(255,255,255,.12) 0%,
+        rgba(255,255,255,.06) 40%,
+        transparent 75%
+    );
+    opacity:0;
+    filter:blur(30px);
+    transition:.45s ease;
+    pointer-events:none;
+}
+
+.item:hover::before{
+    opacity:1;
+}
+
+.item:hover{
+    border-color:rgba(255,255,255,.25);
+    background:rgba(255,255,255,.05);
+    transform:translateY(-2px);
+}
+
+.item:hover::before{
+    opacity:1;
+}
+
+.marquee::before,
+.marquee::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:180px;
+    height:100%;
+    z-index:5;
+    pointer-events:none;
+}
+
+.marquee::before{
+    left:0;
+    background:linear-gradient(to right,#050505,transparent);
+}
+
+.marquee::after{
+    right:0;
+    background:linear-gradient(to left,#050505,transparent);
+}
+
+@keyframes scroll{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+} 
+/* ===== Services Marquee ===== */
+.services-section{
+    width:100%;
+    max-width:1400px;
+    margin:80px auto;
+    overflow:hidden;
+}
+.stats-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+
+    padding:12px 22px;
+
+    border-radius:999px;
+
+    color:rgba(255,255,255,.72);
+    font-size:15px;
+    font-weight:500;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 0 30px rgba(255,255,255,.03);
+}
+
+.stats-pill .divider{
+    color:rgba(255,255,255,.20);
+}
+
+}
+
+@keyframes scroll{
+
+
+}
+/* ===== EXPERIENCE ===== */
+
+.timeline{
+    position:relative;
+}
+
+/* Grey base line */
+.timeline::before{
+    left:70px;
+}
+
+.dot{
+    left:70px;
+}
+
+/* White fill line */
+.timeline-progress{
+    position:absolute;
+    left:70px;
+    top:0;
+    width:3px;
+    height:0;
+    background:#fff;
+    box-shadow:
+        0 0 20px rgba(255,255,255,.6),
+        0 0 40px rgba(255,255,255,.3);
+    z-index:2;
+}
+
+.timeline-row{
+    transition:
+    transform .5s cubic-bezier(.22,1,.36,1),
+    opacity .5s ease;
+}
+
+
+.timeline-left{
+    position:relative;
+    text-align:right;
+    padding-right:40px;
+}
+
+.year{
+    display:block;
+    font-size:14px;
+    color:rgba(255, 255, 255, 0.979);
+    margin-bottom:10px;
+}
+
+.num{
+    font-size:72px;
+    font-weight:700;
+    line-height:1;
+    color:#fff;
+    opacity:.18;
+}
+
+.dot{
+    position:absolute;
+
+    left: 70px;   /* adjust this */
+
+    top:22px;
+
+    width:16px;
+    height:16px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    transform:translateX(-50%);
+
+    box-shadow:
+      0 0 15px rgba(255,255,255,.5),
+      0 0 35px rgba(255,255,255,.25);
+}
+
+.timeline-row.active .dot{
+    background:#fff;
+
+    transform:
+      translateX(-50%)
+      scale(1.6);
+
+    box-shadow:
+      0 0 20px #fff,
+      0 0 50px rgba(255,255,255,.5);
+}
+
+.timeline-row.active{
+    transform:translateX(0);
+    opacity:1;
+}
+
+.timeline-row:not(.active){
+    opacity:.45;
+}
+
+
+.exp-card{
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:36px;
+
+    padding:56px;
+
+    min-height:240px;
+}
+
+
+.exp-card:hover{
+    transform:translateY(-6px);
+
+    border-color:rgba(255,255,255,.15);
+
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.5);
+}
+
+.card-title{
+    font-size:38px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:12px;
+}
+
+.card-role{
+    font-size:24px;
+    color:rgba(255,255,255,.8);
+    margin-bottom:20px;
+}
+
+.card-desc{
+    font-size:18px;
+    line-height:1.8;
+    color:rgba(255,255,255,.65);
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:24px;
+}
+
+.skills span{
+    padding:12px 20px;
+    border-radius:999px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#fff;
+
+    font-size:14px;
+    /* Hide default cursor globally */
+html, body, a, button, .process-node, .node-circle-target {
+    cursor: none !important;
+}
+
+/* Base style for the interactive cursor elements */
+.custom-cursor-dot,
+.custom-cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0; /* Hidden initially, GSAP will fade it in on first movement */
+}
+
+.custom-cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+}
+
+.custom-cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+}
+    </style>
+    
+    
+</head>
+<body>
+
+    <!-- Mouse Spotlight -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- Navigation (center pill) -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 nav-pill rounded-full px-2 py-2 flex items-center gap-1">
+        <a href="#work"    class="nav-link px-5 py-2 text-sm font-semibold text-white rounded-full bg-white/10 border border-white/15">Work</a>
+        <a href="#about"   class="nav-link px-5 py-2 text-sm font-medium text-white/50 rounded-full hover:text-white transition-colors">Information</a>
+        <a href="#designs" class="nav-link px-5 py-2 text-sm font-medium text-white/50 rounded-full hover:text-white transition-colors">Designs</a>
+    </nav>
+
+    <!-- Resume Button (fixed right) -->
+    <a href="https://drive.google.com/file/d/1cYZ-IVl_q6MFjG_JJEJE7nRlJfnAsFkR/view"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="fixed top-6 right-6 z-50 glass px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 hover:bg-white/10 transition-all magnetic-btn opacity-0"
+   id="resumeBtn">
+
+    <span>View Resume</span>
+
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+
+</a>
+
+    <!-- Logo (fixed left) -->
+    <div class="fixed top-6 left-6 z-50 opacity-0" id="logo">
+        <div class="text-2xl font-bold tracking-tighter">IB</div>
+        <div class="text-xs text-text-secondary mt-0.5">UI UX Designer</div>
+    </div>
+
+    <div class="page-wrapper" id="pageWrapper">
+
+        <!-- ══════════════════════════════════
+             HERO SECTION
+        ══════════════════════════════════ -->
+        <section id="hero" style="position:relative;background:#000;overflow:hidden;padding:60px 48px 80px;display:flex;flex-direction:column;justify-content:center;min-height:100vh;">
+
+            <!-- Spotlight glow -->
+            <div style="position:absolute;top:-200px;left:-200px;width:700px;height:700px;background:radial-gradient(ellipse at center,rgba(65, 63, 63, 0.28) 0%,rgba(255,255,255,0.10) 30%,rgba(255,255,255,0.03) 55%,transparent 72%);pointer-events:none;z-index:0;">
+              
+            </div>
+
+            <div style="position:relative;z-index:1;max-width:1200px;width:100%;">
+
+                <!-- Heading -->
+                <h1 style="font-family:'Manrope',sans-serif;font-size:clamp(48px,8vw,108px);font: weight 700px;;line-height:1.0;letter-spacing:-0.03em;margin-bottom:32px;background:linear-gradient(to bottom,#C7C7C7 0%,#727272 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2.5px 31.5px rgba(242,242,242,0.39));">
+                    Turning Complex Problems Into<br>
+                    Intuitive <span style="font-family:'Caveat',cursive;font-weight:500;font-size:0.88em;letter-spacing:-0.01em;">Products</span>
+                </h1>
+
+                <!-- Bottom row -->
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;">
+
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;">
+
+    <!-- Stats pill -->
+    <div class="stats-pill">
+    <span>• 1.5+ Years Experience</span>
+    <span class="divider">•</span>
+    <span>15+ Projects</span>
+    <span class="divider">•</span>
+    <span>Kolkata, India</span>
+</div>
+    
+
+    <!-- Right info -->
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:500px;">
+        
+    </div>
+
+</div>
+
+                    <!-- Right info -->
+                    <div style="display:flex;flex-direction:column;gap:10px;max-width:500px;">
+                        <p style="font-size:20px;font-weight:700;color:#fff;line-height:1.3;">UI/UX Designer crafting intuitive digital experiences.</p>
+                        <p style="font-size:18px;color:rgba(255,255,255,0.50);">Specialized in <strong style="color:#fff;font-weight:700;">SaaS, Web Apps & Mobile Products</strong></p>
+                        <a href="https://www.behance.net" target="_blank" style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.07);color:#fff;font-size:15px;font-weight:500;text-decoration:none;width:fit-content;">
+                            Go to &nbsp;<strong>Behance</strong> <span style="color:rgba(255,255,255,0.50);">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="services-section">
+
+    <h2 class="services-title">
+        Crafting Products Across Multiple Domains
+    </h2>
+
+    <div class="marquee">
+
+        <div class="track">
+
+            <div class="item"><i class="fa-solid fa-table-cells-large"></i>SaaS Platforms</div>
+            <div class="item"><i class="fa-solid fa-gauge-high"></i>Enterprise Dashboards</div>
+            <div class="item"><i class="fa-solid fa-mobile-screen"></i>Mobile Applications</div>
+            <div class="item"><i class="fa-regular fa-window-maximize"></i>Landing Pages</div>
+            <div class="item"><i class="fa-solid fa-cart-shopping"></i>E-Commerce Websites</div>
+            <div class="item"><i class="fa-solid fa-code"></i>Web Applications</div>
+            <div class="item"><i class="fa-solid fa-globe"></i>Admin Portals</div>
+
+            <!-- Duplicate for infinite effect -->
+
+            <div class="item"><i class="fa-solid fa-table-cells-large"></i>SaaS Platforms</div>
+            <div class="item"><i class="fa-solid fa-gauge-high"></i>Enterprise Dashboards</div>
+            <div class="item"><i class="fa-solid fa-mobile-screen"></i>Mobile Applications</div>
+            <div class="item"><i class="fa-regular fa-window-maximize"></i>Landing Pages</div>
+            <div class="item"><i class="fa-solid fa-cart-shopping"></i>E-Commerce Websites</div>
+            <div class="item"><i class="fa-solid fa-code"></i>Web Applications</div>
+            <div class="item"><i class="fa-solid fa-globe"></i>Admin Portals</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ══════════════════════════════════
+             ABOUT SECTION
+        ══════════════════════════════════ -->
+        <section id="about" style="background:#000000;padding:48px 48px;">
+
+            <!-- About Me pill -->
+<div style="
+display:inline-block;
+padding:1px;
+border-radius:999px;
+background:linear-gradient(
+    90deg,
+    #C0C0C0 0%,
+    #161616 100%
+);
+margin-left:340px;
+margin-bottom:40px;
+">
+    <div style="
+    display:inline-flex;
+    padding:10px 22px;
+    border-radius:999px;
+    background:#0A0D1A;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    ">
+        About Me
+    </div>
+
+</div>
+<div style="display:flex;align-items:flex-start;justify-content:center;gap:120px;flex-wrap:wrap;">
+                <!-- LEFT -->
+                <div style="flex:1;min-width:300px;max-width:600px;">
+
+                    <!-- Introduction -->
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+                        <span style="color:rgba(255,255,255,0.6);font-size:22px;">✦</span>
+                        <h2 style="font-family:'manrope',sans-serif;font-size:38px;font-weight:700;color:#fff;margin:0;">Introduction</h2>
+                    </div>
+                    <p style="font-size:20;color:rgba(255,255,255,.80);line-height:1.75;">
+    <span style="font-weight:800;color:#fff;">I'm Indrajit</span>,
+    a UI/UX Designer passionate about creating intuitive digital experiences. Since childhood, I've been drawn to creativity, technology, and problem-solving. Today, I design websites, mobile applications, and SaaS products that balance user needs with business goals while delivering meaningful experiences.
+                   
+                    </p>
+
+                    <!-- Divider -->
+                    <div style="width:100%;height:1px;background:rgba(168, 166, 166, 0.08);margin-bottom:32px;"></div>
+
+                    <!-- Contact Information -->
+                    <div style="flex:1;min-width:300px;max-width:600px;">
+                        <span style="color:rgba(255,255,255,0.6);font-size:22px;">✦</span>
+                        <h2 style="font-family:'manrope',sans-serif;font-size:38px;font-weight:700;color:#fff;margin:0;">Contact Information</h2>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px;">
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                            <span style="font-size:12px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;">Email</span>
+                            <span style="font-size:15px;color:#fff;">Indrobanerjee05@gmail.com</span>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                            <span style="font-size:12px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;">Phone Number</span>
+                            <span style="font-size:15px;color:#fff;">+91 6289702292</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap: 25px;">
+
+    <a href="https://www.facebook.com/indro.banerjee.52?mibextid=wwXIfr&rdid=5wOyDzv7A1oxrzZ3&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GeE3yxiH1%2F%3Fmibextid%3DwwXIfr#" target="_blank" class="social-icon">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
+
+    <a href="YOUR_X_LINK" target="_blank" class="social-icon">
+        <i class="fa-brands fa-instagram"></i>
+
+    <a href="https://www.linkedin.com/in/indrajit-banerjee-856179265/" target="_blank" class="social-icon">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+
+</div>
+                </div>
+
+                <div style="
+width:400px;
+height: height: 400px;
+padding:2px;
+border-radius:50%;
+
+background:linear-gradient(
+    90deg,
+    #C0C0C0 0%,
+    #161616 100%
+);
+
+overflow:hidden;
+flex-shrink:0;
+">
+
+    <div style="
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    background:#1a1f2e;
+    ">
+
+        <img src="Avatar! 1 (1).png"
+     alt="Indrajit"
+     style="
+     width:100%;
+     height:100%;
+     object-fit:contain;
+     ">
+
+    </div>
+
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience Section</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: 'manrope', sans-serif;
+}
+
+.exp-section { padding: 2rem 1.5rem; }
+
+.section-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  border: 0.5px solid #333;
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 1rem;
+}
+
+.exp-heading {
+  font-size: 40px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.35;
+  margin-bottom: 2.5rem;
+}
+
+.exp-heading span { color: #666; }
+
+.timeline { position: relative; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 72px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #2a2a2a;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline.visible::before { transform: scaleY(1); }
+
+.timeline-row {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-row.visible { opacity: 1; transform: translateY(0); }
+
+.timeline-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 64px;
+  padding-top: 2px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.year {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.num {
+  font-size: 28px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1;
+  margin-top: 4px;
+  opacity: 0.12;
+  transition: opacity 0.4s;
+}
+
+.timeline-row.active .num { opacity: 1; }
+
+.dot {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid #0d0d0d;
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+}
+
+.timeline-row.visible .dot { transform: translateY(-50%) scale(1); }
+.timeline-row.active .dot { background: #fff; transform: translateY(-50%) scale(1.3); }
+
+.exp-heading{
+  font-size:clamp(40px,6vw,96px);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-0.05em;
+  margin-bottom:50px;
+}
+
+
+.exp-card:hover { background: #161616; }
+.timeline-row.active .exp-card { border-color: #333; }
+
+.exp-connector {
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  width: 1.5rem;
+  height: 1px;
+  background: #2a2a2a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s 0.3s;
+}
+
+.timeline-row.visible .exp-connector { transform: scaleX(1); }
+
+.exp-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.card-date {
+  font-size: 11px;
+  color: #838383;
+  background: #1a1a1a;
+  border: 0.5px solid #2a2a2a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-role{
+    font-size:24px;
+    color:#d0d0d0;
+    margin-bottom:20px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.4s;
+  opacity: 0;
+}
+
+.timeline-row.active .card-desc { max-height: 120px; opacity: 1; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.skills span {
+  font-size: 11px;
+  color: #777;
+  background: #1a1a1a;
+  border: 0.5px solid #2a2a2a;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+</style>
+</head>
+<body>
+
+<section id="experience" class="exp-section">
+
+  <span class="section-pill">Experience</span>
+
+  <h2 class="exp-heading">
+    Building digital products through<br>
+    <span>research, strategy & design.</span>
+  </h2>
+
+  <div class="timeline" id="timeline">
+
+    <div class="timeline-progress"></div>
+
+    <!-- Item 1 -->
+    <div class="timeline-row" data-index="0">
+      <div class="timeline-left">
+        <span class="year">2025 – Present</span>
+        <span class="num">01</span>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-card" onclick="setActive(0)">
+        <div class="exp-connector"></div>
+        <div class="exp-card-top">
+          <div class="card-title">Blue Wave Media</div>
+          <span class="card-date">2025 – Present</span>
+        </div>
+        <div class="card-role">UI/UX Designer</div>
+        <div class="card-desc">Designed responsive web & mobile experiences. Conducted UX audits and usability improvements. Built scalable design systems and component libraries.</div>
+        <div class="skills">
+          <span>UI Design</span>
+          <span>UX Research</span>
+          <span>Design Systems</span>
+          <span>Prototyping</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="timeline-row" data-index="1">
+      <div class="timeline-left">
+        <span class="year">2024 – 2025</span>
+        <span class="num">02</span>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-card" onclick="setActive(1)">
+        <div class="exp-connector"></div>
+        <div class="exp-card-top">
+          <div class="card-title">Assessli</div>
+          <span class="card-date">2024 – 2025</span>
+        </div>
+        <div class="card-role">UI/UX Designer</div>
+        <div class="card-desc">Designed AI-powered educational products, dashboards, and web platforms. Contributed across product design, marketing creatives, and design system development.</div>
+        <div class="skills">
+          <span>UI Design</span>
+          <span>UX Strategy</span>
+          <span>Wireframing</span>
+          <span>Design Systems</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="timeline-row" data-index="2">
+      <div class="timeline-left">
+        <span class="year">2023 – 2024</span>
+        <span class="num">03</span>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-card" onclick="setActive(2)">
+        <div class="exp-connector"></div>
+        <div class="exp-card-top">
+          <div class="card-title">UI/UX Design Training & Foundation</div>
+          <span class="card-date">2023 – 2024</span>
+        </div>
+        <div class="card-role">Design Training Program</div>
+        <div class="card-desc">Completed advanced UI/UX training focused on product thinking, user research, wireframing, prototyping, and modern interface design. Worked on real-world projects and case studies.</div>
+        <div class="skills">
+          <span>Figma</span>
+          <span>User Research</span>
+          <span>Visual Design</span>
+          <span>UX Thinking</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const rows = document.querySelectorAll('.timeline-row');
+const progress = document.querySelector('.timeline-progress');
+const timeline = document.getElementById('timeline');
+
+window.addEventListener('scroll', () => {
+
+    const timelineRect = timeline.getBoundingClientRect();
+    const totalHeight = timeline.offsetHeight;
+
+    const progressHeight = Math.max(
+        0,
+        Math.min(
+            totalHeight,
+            window.innerHeight * 0.7 - timelineRect.top
+        )
+    );
+
+    if(progress){
+        progress.style.height = progressHeight + 'px';
+    }
+
+    rows.forEach((row,index)=>{
+
+        const rect = row.getBoundingClientRect();
+        const center = window.innerHeight * 0.55;
+
+        if(rect.top < center){
+            row.classList.add('active');
+        }else{
+            row.classList.remove('active');
+        }
+
+    });
+
+});
+</script>
+<section id="design-process">
+
+    <div class="dp-header">
+        <div class="dp-header-left">
+            <span class="dp-label">Process</span>
+            <h2>My Design<br>Process</h2>
+        </div>
+        <div class="dp-header-right">
+            <p>A structured workflow that combines research, strategy, UX thinking and visual design.</p>
+        </div>
+    </div>
+
+    <div class="dp-timeline">
+        <div class="dp-spine dp-line"></div>
+        <div class="dp-spine dp-progress" id="dpProgress"></div>
+
+        <div class="dp-steps-wrap">
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Research</h3>
+                    <p>Understand users, business goals and pain points.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Strategy</h3>
+                    <p>Define opportunities and product direction.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>User Flow</h3>
+                    <p>Create journeys and information architecture.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Wireframing</h3>
+                    <p>Validate concepts and layouts quickly.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>UI Design</h3>
+                    <p>Create polished visual experiences.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Prototype</h3>
+                    <p>Test, refine and prepare for development.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+        <!-- ══════════════════════════════════
+             Features Work / PROJECTS SECTION
+        ══════════════════════════════════ -->
+        <section class="py-32 px-6 relative" id="work">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-text-muted mb-4 block">Glimpse</span>
+                        <h2 class="text-4xl md:text-5xl font-semibold reveal-text"><span class="inline-block">Work Highlights</span></h2>
+                    </div>
+                    <a href="#" class="text-sm text-text-secondary hover:text-white transition-colors flex items-center gap-2">
+                        View All Projects
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Project 1 — EvenTX -->
+                    <div class="group rounded-3xl overflow-hidden glass hover-card cursor-pointer reveal-item opacity-0 translate-y-8">
+                        <div class="img-zoom aspect-[4/3] relative">
+                            <img src="cover (1).png" alt="EvenTX" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://www.behance.net/gallery/188839943/Eventx-(Small-event-app-)" target="_blank" class="px-6 py-3 bg-white/10 backdrop-blur-md rounded-full text-sm font-medium border border-white/20 text-white no-underline">View on Behance ↗</a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-[10px] uppercase tracking-wider text-text-secondary border border-white/5">Mobile App</span>
+                                <span class="text-[10px] text-text-muted">2 months</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 group-hover:text-white/80 transition-colors">EvenTX – Small Event App</h3>
+                            <p class="text-sm text-text-secondary mb-4 line-clamp-2">A compact event app for discovering local events, booking tickets, and managing your schedule with ease.</p>
+                            <div class="flex gap-2">
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">Figma</span>
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 — EdTech -->
+                    <div class="group rounded-3xl overflow-hidden glass hover-card cursor-pointer reveal-item opacity-0 translate-y-8" style="transition-delay:0.1s;">
+                        <div class="img-zoom aspect-[4/3] relative">
+                            <img src="Image (8).png" alt="EdTech" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://www.behance.net/YOUR_EDTECH_LINK" target="_blank" class="px-6 py-3 bg-white/10 backdrop-blur-md rounded-full text-sm font-medium border border-white/20 text-white no-underline">View on Behance ↗</a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-[10px] uppercase tracking-wider text-text-secondary border border-white/5">Mobile</span>
+                                <span class="text-[10px] text-text-muted">4 months</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 group-hover:text-white/80 transition-colors">EdTech Learning Experience</h3>
+                            <p class="text-sm text-text-secondary mb-4 line-clamp-2">Gamified learning application designed to increase student engagement and retention rates.</p>
+                            <div class="flex gap-2">
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">Figma</span>
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">Protopie</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 — AI Dashboard -->
+                    <div class="group rounded-3xl overflow-hidden glass hover-card cursor-pointer reveal-item opacity-0 translate-y-8" style="transition-delay:0.2s;">
+                        <div class="img-zoom aspect-[4/3] relative">
+                            <img src="image 5.png" alt="AI Dashboard" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <a href="https://www.behance.net/gallery/232702519/Task-Management-Dashboard-FLOW-TASK" target="_blank" class="px-6 py-3 bg-white/10 backdrop-blur-md rounded-full text-sm font-medium border border-white/20 text-white no-underline">View on Behance ↗</a>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-[10px] uppercase tracking-wider text-text-secondary border border-white/5">Dashboard</span>
+                                <span class="text-[10px] text-text-muted">2 months</span>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2 group-hover:text-white/80 transition-colors">AI Productivity Dashboard</h3>
+                            <p class="text-sm text-text-secondary mb-4 line-clamp-2">Intelligent workspace dashboard leveraging AI to optimize team workflows and productivity.</p>
+                            <div class="flex gap-2">
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">Figma</span>
+                                <span class="text-xs text-text-muted px-2 py-1 rounded bg-white/5">Webflow</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Process Sticky Timeline</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Base Reset for Preview Mode --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+   SECTION 2: TIMELINE DESIGN PROCESS (STICKY SCROLL FRAMEWORK)
+   ========================================================================== */
+   <section id="design-process">
+
+    <div class="dp-header">
+        <div class="dp-header-left">
+            <span class="dp-label">Process</span>
+            <h2>My Design<br>Process</h2>
+        </div>
+        <div class="dp-header-right">
+            <p>A structured workflow that combines research, strategy, UX thinking and visual design.</p>
+        </div>
+    </div>
+
+    <div class="dp-timeline">
+        <div class="dp-spine dp-line"></div>
+        <div class="dp-spine dp-progress" id="dpProgress"></div>
+
+        <div class="dp-steps-wrap">
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Research</h3>
+                    <p>Understand users, business goals and pain points.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Strategy</h3>
+                    <p>Define opportunities and product direction.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>User Flow</h3>
+                    <p>Create journeys and information architecture.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Wireframing</h3>
+                    <p>Validate concepts and layouts quickly.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>UI Design</h3>
+                    <p>Create polished visual experiences.</p>
+                </div>
+            </div>
+
+            <div class="dp-step">
+                <div class="dp-dot"></div>
+                <div class="dp-card">
+                    <h3>Prototype</h3>
+                    <p>Test, refine and prepare for development.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+/* ══ DESIGN PROCESS — MODERN ══ */
+#design-process {
+    background: transparent;
+    padding: 120px 48px 140px;
+    position: relative;
+}
+
+/* Horizontal rule at top */
+#design-process::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 48px; right: 48px;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+}
+
+/* ── Header ── */
+.dp-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    flex-wrap: wrap;
+}
+
+.dp-header-left { flex: 1; }
+
+.dp-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.dp-label::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: rgba(255,255,255,0.3);
+}
+
+.dp-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: #fff;
+    margin: 0;
+}
+
+.dp-header-right {
+    max-width: 300px;
+    flex-shrink: 0;
+}
+
+.dp-header-right p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.35);
+}
+
+/* ── Timeline container ── */
+.dp-timeline{
+    position:relative;
+    max-width:1200px;
+    margin:0 auto;
+    min-height:1200px;
+
+}
+
+/* Vertical spine */
+.dp-spine {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    top: 0; bottom: 0;
+    pointer-events: none;
+}
+.dp-line{
+    background:#181818;
+}
+
+.dp-progress{
+    background:#fff;
+
+    height:0;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.5),
+        0 0 40px rgba(255,255,255,.2);
+}
+
+.dp-step.is-active .dp-card{
+
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    background:rgba(255,255,255,.03);
+
+    border-color:rgba(255,255,255,.08);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 0 40px rgba(255,255,255,.04),
+        0 0 90px rgba(255,255,255,.02);
+}
+
+/* ─────────────────────────────
+   DOT
+───────────────────────────── */
+
+.dp-dot{
+    grid-column:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 0;
+    position:relative;
+    z-index:3;
+}
+
+.dp-dot::after{
+    content:'';
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    transition:
+        .5s ease;
+}
+
+/* active dot */
+
+.dp-step.is-active .dp-dot::after{
+
+    background:#fff;
+
+    border-color:#fff;
+
+    transform:scale(1.7);
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.8),
+        0 0 35px rgba(255,255,255,.4),
+        0 0 70px rgba(255,255,255,.2);
+}
+
+
+/* ─────────────────────────────
+   CARD
+───────────────────────────── */
+
+.dp-card{
+
+    position:relative;
+
+    width:420px;
+    max-width:100%;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.01);
+
+    border:1px solid rgba(255,255,255,.03);
+
+    backdrop-filter:blur(20px);
+
+    opacity:.2;
+
+    transform:
+        translateY(30px)
+        scale(.98);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease,
+        border-color .7s ease,
+        background .7s ease,
+        box-shadow .7s ease;
+}
+
+/* glow layer */
+
+.dp-card::after{
+
+    content:'';
+
+    position:absolute;
+
+    inset:-40px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.08) 0%,
+            rgba(255,255,255,.03) 40%,
+            transparent 75%
+        );
+
+    filter:blur(45px);
+
+    opacity:0;
+
+    transition:.7s ease;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+/* active card */
+
+.dp-step.is-active .dp-card{
+
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    background:rgba(255,255,255,.03);
+
+    border-color:rgba(255,255,255,.08);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 0 40px rgba(255,255,255,.04),
+        0 0 90px rgba(255,255,255,.02);
+}
+
+.dp-step.is-active .dp-dot::after
+
+/* dim inactive text */
+
+.dp-card h3,
+.dp-card p,
+.dp-card::before{
+    opacity:.45;
+    transition:.5s ease;
+}
+
+.dp-step.is-active .dp-card h3,
+.dp-step.is-active .dp-card p,
+.dp-step.is-active .dp-card::before{
+    opacity:1;
+}
+
+/* ODD → left */
+.dp-step:nth-child(odd)  .dp-dot  { order: 2; }
+.dp-step:nth-child(odd)  .dp-card {
+    order: 1; grid-column: 1;
+    padding-right: 56px;
+    border-right: 1px solid rgba(255,255,255,0.04);
+    text-align: right;
+}
+
+/* EVEN → right */
+.dp-step:nth-child(even) .dp-dot  { order: 2; }
+.dp-step:nth-child(even) .dp-card {
+    order: 3; grid-column: 3;
+    padding-left: 56px;
+    border-left: 1px solid rgba(255,255,255,0.04);
+    text-align: left;
+}
+
+/* Step number */
+.dp-card::before {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.2);
+    display: block;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+.dp-step:nth-child(1) .dp-card::before { content: '01 — Research'; }
+.dp-step:nth-child(2) .dp-card::before { content: '02 — Strategy'; }
+.dp-step:nth-child(3) .dp-card::before { content: '03 — User Flow'; }
+.dp-step:nth-child(4) .dp-card::before { content: '04 — Wireframe'; }
+.dp-step:nth-child(5) .dp-card::before { content: '05 — UI Design'; }
+.dp-step:nth-child(6) .dp-card::before { content: '06 — Prototype'; }
+
+/* Card heading */
+.dp-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0 0 12px;
+    line-height: 1.1;
+    transition: color 0.25s;
+}
+
+.dp-card:hover h3 { color: rgba(255,255,255,0.65); }
+
+/* Card body */
+.dp-card p {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.85;
+    color: rgba(245, 245, 245, 0.28);
+    max-width: 280px;
+}
+
+.dp-step:nth-child(odd)  .dp-card p { margin-left: auto; }
+.dp-step:nth-child(even) .dp-card p { margin-right: auto; }
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+    .dp-steps-wrap {
+        grid-template-columns: 32px 1fr;
+    }
+    .dp-dot { grid-column: 1; padding: 28px 0; }
+    .dp-step:nth-child(odd)  .dp-card,
+    .dp-step:nth-child(even) .dp-card {
+        grid-column: 2; order: 2;
+        text-align: left;
+        padding-left: 24px; padding-right: 0;
+        border-left: 1px solid rgba(255,255,255,0.04);
+        border-right: none;
+    }
+    .dp-step:nth-child(odd)  .dp-card p,
+    .dp-step:nth-child(even) .dp-card p { margin-left: 0; }
+    #design-process { padding: 80px 24px 100px; }
+    #design-process::before { left: 24px; right: 24px; }
+    .dp-header { flex-direction: column; margin-bottom: 60px; }
+}
+
+    /* ══════════════════════════════════════════
+       ① SKILLS & EXPERTISE SECTION
+    ══════════════════════════════════════════ */
+    .skills-section {
+      padding: 90px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skills-section::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(120,80,255,0.07) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .skills-section::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(50,200,150,0.05) 0%, transparent 70%);
+      bottom: -50px; left: 0;
+      pointer-events: none;
+    }
+
+    .skills-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Header */
+    .skills-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 12px;
+    }
+
+    .skills-headline {
+      font-size: 40px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .skills-subhead {
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 52px;
+      line-height: 1.5;
+    }
+
+    /* Cards grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    .skill-card {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+      transition: border-color 0.35s, transform 0.35s;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: skillFadeUp 0.7s ease forwards;
+    }
+    .skill-card:nth-child(1) { animation-delay: 0.10s; }
+    .skill-card:nth-child(2) { animation-delay: 0.22s; }
+    .skill-card:nth-child(3) { animation-delay: 0.34s; }
+
+    @keyframes skillFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skill-card:hover {
+      border-color: rgba(255,255,255,0.16);
+      transform: translateY(-5px);
+    }
+
+    .skill-card:hover .card-shine { opacity: 1; }
+
+    .card-shine {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 28px; right: 28px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.1);
+      letter-spacing: 0.05em;
+    }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: rgba(255,255,255,0.55);
+    }
+    .card-icon svg {
+      width: 20px; height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    /* Skill bars */
+    .skill-row { margin-bottom: 16px; }
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .skill-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.38);
+    }
+
+    .skill-pct {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.22);
+    }
+
+    .bar-track {
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bar-fill.animated { transform: scaleX(1); }
+
+    /* purple bars */
+    .bp1 { width:90%; background: linear-gradient(90deg,rgba(120,80,255,.8),rgba(160,120,255,.95)); transition-delay:.00s; }
+    .bp2 { width:85%; background: linear-gradient(90deg,rgba(120,80,255,.7),rgba(155,115,255,.85)); transition-delay:.15s; }
+    .bp3 { width:95%; background: linear-gradient(90deg,rgba(130,90,255,.9),rgba(175,140,255,1)); transition-delay:.30s; }
+    .bp4 { width:88%; background: linear-gradient(90deg,rgba(115,75,255,.75),rgba(158,118,255,.9)); transition-delay:.45s; }
+
+    /* teal bars */
+    .bt1 { width:92%; background: linear-gradient(90deg,rgba(50,200,140,.8),rgba(80,230,170,.95)); transition-delay:.00s; }
+    .bt2 { width:90%; background: linear-gradient(90deg,rgba(48,195,138,.75),rgba(78,225,165,.88)); transition-delay:.15s; }
+    .bt3 { width:85%; background: linear-gradient(90deg,rgba(45,188,130,.65),rgba(75,218,158,.78)); transition-delay:.30s; }
+    .bt4 { width:95%; background: linear-gradient(90deg,rgba(52,205,144,.85),rgba(82,235,172,1)); transition-delay:.45s; }
+
+    /* Tool tags */
+    .tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: default;
+      transition: all 0.22s;
+      opacity: 0;
+      animation: tagPop 0.4s ease forwards;
+    }
+    .tag:nth-child(1){animation-delay:.55s} .tag:nth-child(2){animation-delay:.65s}
+    .tag:nth-child(3){animation-delay:.75s} .tag:nth-child(4){animation-delay:.85s}
+    .tag:nth-child(5){animation-delay:.95s} .tag:nth-child(6){animation-delay:1.05s}
+
+    @keyframes tagPop { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+    .tag:hover { color:rgba(255,255,255,.9); border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.08); }
+
+    /* Card accent glow at bottom */
+    .accent-bot {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 60px; border-radius: 0 0 20px 20px;
+      pointer-events: none;
+    }
+    .accent-purple { background: radial-gradient(ellipse at 50% 100%, rgba(120,80,255,.13) 0%, transparent 70%); }
+    .accent-teal   { background: radial-gradient(ellipse at 50% 100%, rgba(50,200,140,.1)  0%, transparent 70%); }
+    .accent-amber  { background: radial-gradient(ellipse at 50% 100%, rgba(255,160,50,.08) 0%, transparent 70%); }
+
+    /* tools sub-label */
+    .tools-sub {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.22);
+      margin-bottom: 20px;
+    }
+
+
+    <style>
+
+/* ALL CSS HERE */
+
+#design-process{
+   ...
+}
+
+.dp-card{
+   ...
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const timelineSection = document.getElementById("design-process");
+    const progressLine = document.querySelector(".dp-progress");
+    const steps = document.querySelectorAll(".dp-step");
+
+    function handleTimelineScroll() {
+
+        if (!timelineSection || !progressLine) return;
+
+        const rect = timelineSection.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+
+        const startThreshold = viewportHeight * 0.8;
+        const endThreshold = viewportHeight * 0.2;
+
+        const totalHeight =
+            rect.height + startThreshold - endThreshold;
+
+        const scrolledDistance =
+            startThreshold - rect.top;
+
+        let progress =
+            Math.min(
+                Math.max(scrolledDistance / totalHeight, 0),
+                1
+            );
+
+        progressLine.style.height = `${progress * 100}%`;
+
+        steps.forEach((step, idx) => {
+
+            const stepThreshold =
+                idx / (steps.length - 1 || 1);
+
+            if (progress >= stepThreshold * 0.95) {
+                step.classList.add("is-active");
+            } else {
+                step.classList.remove("is-active");
+            }
+
+        });
+    }
+
+    window.addEventListener("scroll", handleTimelineScroll);
+    window.addEventListener("resize", handleTimelineScroll);
+
+    handleTimelineScroll();
+
+});
+</script>
+
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       ① SKILLS & EXPERTISE
+  ══════════════════════════════ -->
+  <section class="skills-section">
+    <div class="skills-inner">
+
+      <p class="skills-eyebrow">What I bring to the table</p>
+      <h2 class="skills-headline">Skills &amp; Expertise</h2>
+      <p class="skills-subhead">Turning ideas into refined digital experiences.</p>
+
+      <div class="skills-grid">
+
+        <!-- UX Research -->
+        <div class="skill-card">
+          <div class="card-shine"></div>
+          <span class="card-num">01</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h3 class="card-title">UX Research</h3>
+
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">User Interviews</span><span class="skill-pct">90%</span></div>
+            <div class="bar-track"><div class="bar-fill bp1"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Surveys</span><span class="skill-pct">85%</span></div>
+            <div class="bar-track"><div class="bar-fill bp2"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Personas</span><span class="skill-pct">95%</span></div>
+            <div class="bar-track"><div class="bar-fill bp3"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Usability Testing</span><span class="skill-pct">88%</span></div>
+            <div class="bar-track"><div class="bar-fill bp4"></div></div>
+          </div>
+          <div class="accent-bot accent-purple"></div>
+        </div>
+
+        <!-- UI Design -->
+        <div class="skill-card">
+          <div class="card-shine"></div>
+          <span class="card-num">02</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3 class="card-title">UI Design</h3>
+
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Visual Design</span><span class="skill-pct">92%</span></div>
+            <div class="bar-track"><div class="bar-fill bt1"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Design Systems</span><span class="skill-pct">90%</span></div>
+            <div class="bar-track"><div class="bar-fill bt2"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Accessibility</span><span class="skill-pct">85%</span></div>
+            <div class="bar-track"><div class="bar-fill bt3"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-label">Responsive Design</span><span class="skill-pct">95%</span></div>
+            <div class="bar-track"><div class="bar-fill bt4"></div></div>
+          </div>
+          <div class="accent-bot accent-teal"></div>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-card">
+          <div class="card-shine"></div>
+          <span class="card-num">03</span>
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="card-title">Tools</h3>
+          <p class="tools-sub">Design &amp; Workflow</p>
+          <div class="tags-wrap">
+            <span class="tag">Figma</span>
+            <span class="tag">Framer</span>
+            <span class="tag">Adobe XD</span>
+            <span class="tag">Notion</span>
+            <span class="tag">Miro</span>
+            <span class="tag">Webflow</span>
+          </div>
+          <div class="accent-bot accent-amber"></div>
+        </div>
+
+      </div>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Playground - Clean Single Hover Layout</title>
+  <style>
+    /* ── BASE RESET & THEME ────────────────────────────── */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Manrope, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── CONTAINER STRUCTURE ───────────────────────────── */
+    .projects-section {
+      width: 100%;
+      padding: 80px 0;
+      background-color: #000000;
+    }
+    
+    .section-container {
+      max-width: 1440px; 
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── HEADER NAVIGATION ─────────────────────────────── */
+    .projects-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+    .projects-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #666666;
+    }
+    .section-subtitle {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .projects-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #111111;
+      border: 1px solid #222222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .view-all-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 24px;
+      border-radius: 100px;
+      background: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    /* ── CARD LAYOUT STACK ─────────────────────────────── */
+    .projects-slider-viewport {
+      display: flex;
+      flex-direction: column;
+      gap: 72px; 
+    }
+
+    .project-slide-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── MASSIVE DYNAMIC IMAGE FRAME ──────────────────── */
+.project-image-container {
+  position: relative;
+  width: 100%;
+  height: 650px; /* Increase this */
+  border-radius: 24px;
+  overflow: hidden;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, .04);
+  cursor: pointer;
+}
+
+.project-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.15, 1, 0.2, 1);
+}
+
+.project-image-container .img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444444;
+  font-size: 1.5rem;
+  background: #111111;
+}
+
+/* ── BLUR OVERLAY (HIDDEN BY DEFAULT) ── */
+.project-image-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.2, 1, 0.2, 1);
+  pointer-events: none;
+}
+   /* ── SINGLE HOVER GLASS PILL BUTTON ── */
+.slide-hover-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.20),
+        0 4px 20px rgba(0,0,0,0.3);
+
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    pointer-events: none;
+    cursor: none !important;
+    opacity: 0;
+}
+
+.slide-hover-pill svg {
+    width: 16px;
+    height: 24px;
+    stroke: #fff;
+    stroke-width: 2.5;
+    fill: none;
+    flex-shrink: 0;
+}
+
+/* Force hide cursor on cards and ALL children */
+.project-image-container,
+.project-image-container *,
+.project-slide-card,
+.project-slide-card * {
+    cursor: none !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <section class="projects-section">
+    <div class="section-container">
+
+      <div class="projects-header-row">
+        <div class="projects-title-block">
+          <p class="section-title">Featured Projects</p>
+          <h2 class="section-subtitle">Design Playground</h2>
+        </div>
+        <div class="projects-controls-group">
+          <button class="slider-arrow-btn" id="slidePrevBtn" aria-label="Previous Project">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#8c8c8c" stroke-width="2.5" fill="none"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="slider-arrow-btn" id="slideNextBtn" aria-label="Next Project">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#8c8c8c" stroke-width="2.5" fill="none"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <a href="#" class="view-all-pill-btn">View All Projects &rarr;</a>
+        </div>
+      </div>
+
+      <div class="projects-slider-viewport" id="sliderViewport">
+
+        <div class="project-slide-card">
+          <div class="project-image-container">
+            <img src="C:\Users\INDRO PC\OneDrive\Desktop\New folder\Hero.png" alt="FINRA Digital Showcase Systems">
+            
+            <div class="slide-hover-pill">
+              View Case
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor"/></svg>
+            </div>
+          </div>
+          
+          <div class="card-footer-info">
+            <h3>Fitness Application</h3>
+            <p>I managed a team of 9 designers to help FINRA transform & build tools for investor education. By synthesizing 700+ data points from 7 research methods for 5 C-level stakeholders, I led a strategic solution that reduces investor vulnerability by 86%.</p>
+          </div>
+        </div>
+
+        <div class="project-slide-card">
+          <div class="project-image-container">
+           <img src="C:\Users\INDRO PC\OneDrive\Desktop\New folder\payroll.png" alt="Payroll Management System">
+            
+            <div class="slide-hover-pill">
+              View Case
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor"/></svg>
+            </div>
+          </div>
+          
+          <div class="card-footer-info">
+            <h3>Employee Workspace</h3>
+            <p>Manage personal information, payroll, attendance, benefits, and workplace activities in one place.</p>
+          </div>
+        </div>
+<div class="project-slide-card">
+          <div class="project-image-container">
+           <img src="C:\Users\INDRO PC\OneDrive\Desktop\New folder\reports (data reports).png" alt="Data Reports">
+            
+            <div class="slide-hover-pill">
+              View Case
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor"/></svg>
+            </div>
+          </div>
+          
+          <div class="card-footer-info">
+            <h3>Turnover & Attrition Dashboard</h3>
+            <p>A comprehensive view of employee turnover rates, workforce movement, and retention indicators across the organization.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
+        <!-- ══════════════════════════════════
+             FAQ SECTION
+        ══════════════════════════════════ -->
+        <section class="py-32 px-6 relative">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-20">
+                    <span class="text-xs uppercase tracking-widest text-text-muted mb-4 block">FAQ</span>
+                    <h2 class="text-4xl md:text-5xl font-bold reveal-text"><span class="inline-block">Common Questions</span></h2>
+                </div>
+                <div class="space-y-4" id="faqContainer">
+                    <div class="accordion-item glass rounded-2xl overflow-hidden reveal-item opacity-0 translate-y-4">
+                        <button class="accordion-trigger w-full px-8 py-6 flex items-center justify-between text-left">
+                            <span class="font-medium">What services do you offer?</span>
+                            <svg class="accordion-icon w-5 h-5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="accordion-content px-8">
+                            <p class="text-text-secondary pb-6 text-sm leading-relaxed">I offer comprehensive UX/UI design services including user research, wireframing, prototyping, visual design, design systems, and usability testing.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item glass rounded-2xl overflow-hidden reveal-item opacity-0 translate-y-4">
+                        <button class="accordion-trigger w-full px-8 py-6 flex items-center justify-between text-left">
+                            <span class="font-medium">What tools do you use?</span>
+                            <svg class="accordion-icon w-5 h-5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="accordion-content px-8">
+                            <p class="text-text-secondary pb-6 text-sm leading-relaxed">Figma, Framer, Miro, and Adobe Creative Suite are my core toolkit for every stage from wireframe to final design.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item glass rounded-2xl overflow-hidden reveal-item opacity-0 translate-y-4">
+                        <button class="accordion-trigger w-full px-8 py-6 flex items-center justify-between text-left">
+                            <span class="font-medium">Do you work remotely?</span>
+                            <svg class="accordion-icon w-5 h-5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="accordion-content px-8">
+                            <p class="text-text-secondary pb-6 text-sm leading-relaxed">Yes, I work remotely with clients worldwide. I'm based in Kolkata, India, and comfortable working across different time zones.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item glass rounded-2xl overflow-hidden reveal-item opacity-0 translate-y-4">
+                        <button class="accordion-trigger w-full px-8 py-6 flex items-center justify-between text-left">
+                            <span class="font-medium">Are you available for freelance projects?</span>
+                            <svg class="accordion-icon w-5 h-5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="accordion-content px-8">
+                            <p class="text-text-secondary pb-6 text-sm leading-relaxed">Yes! I'm open to freelance projects, collaborations, and full-time opportunities. Feel free to reach out via email.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════
+             CONTACT SECTION
+        ══════════════════════════════════ -->
+        <section class="py-32 px-6 relative" id="contact">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="glass rounded-[3rem] p-12 md:p-20 relative overflow-hidden reveal-item opacity-0 scale-95">
+                    <div class="relative z-10">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6 reveal-text">
+                            <span class="inline-block">Let's build better digital experiences together.</span>
+                        </h2>
+                        <p class="text-text-secondary text-lg mb-12 max-w-xl mx-auto">Open to freelance projects, collaborations, and full-time opportunities.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="mailto:Indrobanerjee05@gmail.com" class="magnetic-btn px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-white/90 transition-colors inline-flex items-center justify-content gap-2">
+                                Email Me
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="https://www.behance.net" target="_blank" class="magnetic-btn px-8 py-4 glass rounded-full font-medium hover:bg-white/5 transition-colors inline-flex items-center justify-center gap-2">
+                                Behance ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════
+             FOOTER
+        ══════════════════════════════════ -->
+        <footer class="py-12 px-6 border-t border-white/5">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-sm text-text-secondary">Designed and crafted by <span class="text-white">Indrajit Banerjee</span>.</p>
+                    <p class="text-xs text-text-muted mt-1">Creating thoughtful experiences that connect users and business goals.</p>
+                </div>
+                <div class="flex items-center gap-6 text-xs text-text-muted">
+                    <a href="https://linkedin.com" target="_blank" class="hover:text-white transition-colors">LinkedIn</a>
+                    <a href="https://www.behance.net" target="_blank" class="hover:text-white transition-colors">Behance</a>
+                    <a href="#" class="hover:text-white transition-colors">Resume</a>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- end page-wrapper -->
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener('load', () => {
+            document.getElementById('pageWrapper').classList.add('loaded');
+            gsap.to('#logo',      { opacity: 1, duration: 0.8, delay: 0.4, ease: 'power3.out' });
+            gsap.to('#resumeBtn', { opacity: 1, duration: 0.8, delay: 0.5, ease: 'power3.out' });
+        });
+
+        // Add this — glow tracks mouse ONLY inside each card
+document.querySelectorAll('.project-slide-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width)  * 100 + '%';
+        const y = ((e.clientY - rect.top)  / rect.height) * 100 + '%';
+        card.style.setProperty('--card-x', x);
+        card.style.setProperty('--card-y', y);
+    });
+});
+
+        // Particles
+        const pc = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top  = Math.random() * 100 + '%';
+            p.style.animationDelay    = Math.random() * 20 + 's';
+            p.style.animationDuration = (15 + Math.random() * 10) + 's';
+            pc.appendChild(p);
+        }
+
+        // Magnetic buttons
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const r = btn.getBoundingClientRect();
+                const x = e.clientX - r.left - r.width / 2;
+                const y = e.clientY - r.top  - r.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+        });
+
+        // Scroll reveal
+        gsap.utils.toArray('.reveal-item').forEach(item => {
+            gsap.to(item, {
+                scrollTrigger: { trigger: item, start: 'top 85%', toggleActions: 'play none none none' },
+                opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out'
+            });
+        });
+
+        // Text reveal
+        gsap.utils.toArray('.reveal-text').forEach(t => {
+            ScrollTrigger.create({ trigger: t, start: 'top 85%', onEnter: () => t.classList.add('active') });
+        });
+
+        // Accordion
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item    = trigger.parentElement;
+                const content = item.querySelector('.accordion-content');
+                const isOpen  = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(a => {
+                    a.classList.remove('active');
+                    a.querySelector('.accordion-content').style.maxHeight = '0px';
+                });
+                if (!isOpen) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Active nav on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (scrollY >= s.offsetTop - 200) current = s.getAttribute('id'); });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active','bg-white/10','border','border-white/15','font-semibold','text-white');
+                link.classList.add('text-white/50');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('bg-white/10','border','border-white/15','font-semibold','text-white');
+                    link.classList.remove('text-white/50');
+                }
+            });
+        });
+// ─── CURSOR ENGINE ───
+const cursorDot     = document.querySelector(".custom-cursor-dot");
+const cursorOutline = document.querySelector(".custom-cursor-outline");
+
+if (cursorDot && cursorOutline) {
+
+    const setDotX     = gsap.quickTo(cursorDot,     "x", { duration: 0.08, ease: "power2.out" });
+    const setDotY     = gsap.quickTo(cursorDot,     "y", { duration: 0.08, ease: "power2.out" });
+    const setOutlineX = gsap.quickTo(cursorOutline, "x", { duration: 0.35, ease: "power2.out" });
+    const setOutlineY = gsap.quickTo(cursorOutline, "y", { duration: 0.35, ease: "power2.out" });
+
+    let isVisible = false;
+
+    window.addEventListener("mousemove", (e) => {
+        if (!isVisible) {
+            gsap.to([cursorDot, cursorOutline], { opacity: 1, duration: 0.3 });
+            isVisible = true;
+        }
+        setDotX(e.clientX);
+        setDotY(e.clientY);
+        setOutlineX(e.clientX);
+        setOutlineY(e.clientY);
+    });
+
+    // ── Pill follows cursor inside project cards ──
+document.querySelectorAll('.project-slide-card').forEach(card => {
+    const pill = card.querySelector('.slide-hover-pill');
+    const img  = card.querySelector('img');
+    if (!pill) return;
+
+    // Reset pill positioning to follow cursor
+    gsap.set(pill, { xPercent: -50, yPercent: -50 });
+
+    card.addEventListener('mouseenter', () => {
+        gsap.to(pill, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' });
+    });
+
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+
+        // Pill follows cursor
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        gsap.to(pill, {
+            left: x,
+            top: y,
+            duration: 0.55,
+            ease: 'power3.out'
+        });
+
+        // Image subtle parallax
+        if (img) {
+            const cx = (e.clientX - rect.left) / rect.width  - 0.5;
+            const cy = (e.clientY - rect.top)  / rect.height - 0.5;
+            gsap.to(img, {
+                x: cx * 16,
+                y: cy * 10,
+                scale: 1.04,
+                duration: 0.6,
+                ease: 'power2.out'
+            });
+        }
+    });
+
+    card.addEventListener('mouseleave', () => {
+        gsap.to(pill, { opacity: 0, scale: 0.85, duration: 0.3, ease: 'power2.in' });
+
+        if (img) {
+            gsap.to(img, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'power3.out' });
+        }
+    });
+});
+    // ── PROJECT CARD HOVER → cursor becomes glass pill ──
+    const projectCards = document.querySelectorAll(".project-slide-card");
+
+    projectCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+            // Hide dot
+            gsap.to(cursorDot, { scale: 0, opacity: 0, duration: 0.2 });
+
+            // Morph outline into glass pill
+            gsap.to(cursorOutline, {
+                width: "140px",
+                height: "44px",
+                borderRadius: "999px",
+                borderColor: "rgba(255,255,255,0.25)",
+                backgroundColor: "rgba(255,255,255,0.10)",
+                backdropFilter: "blur(12px)",
+                scale: 1,
+                duration: 0.45,
+                ease: "power3.out"
+            });
+
+            // Inject "View Case ↗" text into outline
+            cursorOutline.innerHTML = `<span style="
+                color:#fff;
+                font-size:13px;
+                font-weight:500;
+                letter-spacing:0.04em;
+                pointer-events:none;
+                white-space:nowrap;
+                display:flex;
+                align-items:center;
+                gap:6px;
+            ">View Case <svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.5'><path d='M7 17L17 7M17 7H7M17 7V17'/></svg></span>`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            // Remove text
+            cursorOutline.innerHTML = "";
+
+            // Restore dot
+            gsap.to(cursorDot, { scale: 1, opacity: 1, duration: 0.25 });
+
+            // Restore outline to circle
+            gsap.to(cursorOutline, {
+                width: "32px",
+                height: "32px",
+                borderRadius: "50%",
+                borderColor: "rgba(255,255,255,0.35)",
+                backgroundColor: "transparent",
+                scale: 1,
+                duration: 0.4,
+                ease: "power3.out"
+            });
+        });
+    });
+
+    // ── Click pulse ──
+    window.addEventListener("mousedown", () => {
+        gsap.to(cursorOutline, { scale: 0.85, duration: 0.1 });
+    });
+    window.addEventListener("mouseup", () => {
+        gsap.to(cursorOutline, { scale: 1, duration: 0.25, ease: "elastic.out(1,0.5)" });
+    });
+
+    // ── Hide on window leave ──
+    document.addEventListener("mouseleave", () => {
+        gsap.to([cursorDot, cursorOutline], { opacity: 0, duration: 0.2 });
+        isVisible = false;
+    });
+    document.addEventListener("mouseenter", () => {
+        gsap.to([cursorDot, cursorOutline], { opacity: 1, duration: 0.2 });
+        isVisible = true;
+    });
+}
+    </script>
+</body>
+</html>
